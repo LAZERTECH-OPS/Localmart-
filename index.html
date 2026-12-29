@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f07824">
+<title>LocalMart - Buy Local. Sell Local.</title>
+
+<style>
+:root {
+  --orange:#f07824;
+  --orange-dark:#d96112;
+  --light-orange:#fff1e6;
+  --white:#ffffff;
+  --background:#f6f7f9;
+  --text:#20242b;
+  --muted:#747b86;
+  --border:#e8e9ec;
+  --green:#168b58;
+  --shadow:0 5px 22px rgba(20,25,35,.07);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial, sans-serif;
+}
+
+body {
+  background:var(--background);
+  color:var(--text);
+  padding-bottom:85px;
+}
+
+button,input,select,textarea {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+header {
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:20;
+  border-bottom:1px solid var(--border);
+}
+
+.topbar {
+  max-width:1100px;
+  margin:auto;
+  padding:15px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:900;
+  color:var(--orange);
+  letter-spacing:-1px;
+}
+
+.logo span {
+  color:var(--text);
+}
+
+.location-label {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.location-button {
+  border:0;
+  background:var(--light-orange);
+  color:var(--orange-dark);
+  padding:9px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:18px;
+}
+
+.page {
+  display:none;
+}
+
+.page.active {
+  display:block;
+}
+
+.hero {
+  background:linear-gradient(120deg,#fff0e3,#fff9f4);
+  border-radius:20px;
+  padding:25px 20px;
+  margin-bottom:20px;
+}
+
+.hero h1 {
+  font-size:27px;
+  line-height:1.2;
+  margin-bottom:9px;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:17px;
+}
+
+.primary-btn {
+  background:var(--orange);
+  color:white;
+  border:0;
+  padding:13px 19px;
+  border-radius:11px;
+  font-weight:bold;
+}
+
+.primary-btn:active {
+  transform:scale(.98);
+}
+
+.secondary-btn {
+  background:var(--light-orange);
+  color:var(--orange-dark);
+  border:0;
+  padding:11px 15px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:22px 0 13px;
+}
+
+.section-heading h2 {
+  font-size:18px;
+}
+
+.section-heading small {
+  color:var(--orange);
+  font-weight:bold;
+}
+
+.search-box {
+  display:flex;
+  gap:8px;
+  margin-bottom:13px;
+}
+
+.search-box input {
+  flex:1;
+  min-width:0;
+  border:1px solid var(--border);
+  background:white;
+  padding:13px;
+  border-radius:11px;
+  outline:none;
+}
+
+.search-box input:focus,
+.form-control:focus {
+  border-color:var(--orange);
+}
+
+.filter-row {
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding-bottom:8px;
+}
+
+.filter-row select {
+  min-width:135px;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:10px;
+  padding:10px;
+  color:var(--text);
+}
+
+.categories {
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:5px 0 12px;
+}
+
+.category {
+  border:1px solid var(--border);
+  background:white;
+  border-radius:22px;
+  padding:10px 15px;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.category.active {
+  background:var(--orange);
+  border-color:var(--orange);
+  color:white;
+}
+
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.product-card {
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  border:1px solid #f0f0f0;
+}
+
+.product-image {
+  width:100%;
+  height:145px;
+  object-fit:cover;
+  background:#f1f1f1;
+  display:block;
+}
+
+.product-info {
+  padding:11px;
+}
+
+.product-title {
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:7px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.product-price {
+  color:var(--orange-dark);
+  font-size:16px;
+  font-weight:900;
+  margin-bottom:7px;
+}
+
+.product-location {
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:10px;
+}
+
+.product-actions {
+  display:flex;
+  gap:7px;
+}
+
+.product-actions button {
+  flex:1;
+  padding:9px 5px;
+  border-radius:8px;
+  border:0;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.view-btn {
+  background:var(--light-orange);
+  color:var(--orange-dark);
+}
+
+.chat-btn {
+  background:var(--orange);
+  color:white;
+}
+
+.empty-state {
+  background:white;
+  border-radius:15px;
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+
+.form-card {
+  background:white;
+  padding:19px;
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  margin-bottom:15px;
+}
+
+.form-card h2 {
+  margin-bottom:8px;
+  font-size:20px;
+}
+
+.form-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin-bottom:17px;
+}
+
+.form-group {
+  margin-bottom:15px;
+}
+
+.form-group label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.form-control {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  outline:none;
+  background:white;
+}
+
+textarea.form-control {
+  resize:vertical;
+  min-height:90px;
+}
+
+.image-preview {
+  width:100%;
+  max-height:220px;
+  object-fit:contain;
+  background:#f4f4f4;
+  border-radius:10px;
+  margin-top:10px;
+  display:none;
+}
+
+.full-btn {
+  width:100%;
+}
+
+.notice {
+  background:#fff7ed;
+  border:1px solid #ffdfc3;
+  color:#93501f;
+  border-radius:11px;
+  padding:13px;
+  font-size:12px;
+  line-height:1.6;
+  margin:14px 0;
+}
+
+.account-header {
+  background:linear-gradient(120deg,#f07824,#ff9a4e);
+  color:white;
+  border-radius:17px;
+  padding:23px;
+  margin-bottom:17px;
+}
+
+.avatar {
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:white;
+  color:var(--orange);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:23px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.account-header p {
+  opacity:.9;
+  font-size:13px;
+  margin-top:5px;
+}
+
+.account-option {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:white;
+  padding:16px;
+  border-radius:12px;
+  margin-bottom:10px;
+  font-size:14px;
+  border:1px solid var(--border);
+}
+
+.account-option span:last-child {
+  color:var(--muted);
+}
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+  z-index:30;
+}
+
+.nav-item {
+  border:0;
+  background:none;
+  color:#858b94;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  font-size:11px;
+  min-width:55px;
+}
+
+.nav-item .nav-icon {
+  font-size:20px;
+}
+
+.nav-item.active {
+  color:var(--orange);
+  font-weight:bold;
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:50;
+  overflow-y:auto;
+  padding:20px;
+}
+
+.modal.show {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-content {
+  background:white;
+  border-radius:17px;
+  padding:18px;
+  width:100%;
+  max-width:480px;
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+.modal-close {
+  float:right;
+  border:0;
+  background:#f2f2f2;
+  border-radius:50%;
+  width:32px;
+  height:32px;
+  font-size:18px;
+}
+
+.detail-image {
+  width:100%;
+  max-height:260px;
+  object-fit:cover;
+  border-radius:12px;
+  margin:13px 0;
+}
+
+.detail-price {
+  color:var(--orange-dark);
+  font-size:23px;
+  font-weight:900;
+  margin:10px 0;
+}
+
+.detail-text {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:10px 0;
+}
+
+.chat-list {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.chat-preview {
+  background:white;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  text-align:left;
+  width:100%;
+}
+
+.chat-preview strong {
+  display:block;
+  margin-bottom:5px;
+}
+
+.chat-preview small {
+  color:var(--muted);
+}
+
+.chat-window {
+  display:none;
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+
+.chat-header {
+  padding:14px;
+  background:var(--light-orange);
+  font-weight:bold;
+}
+
+.messages {
+  padding:15px;
+  height:300px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.message {
+  max-width:80%;
+  padding:10px 12px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.message.sent {
+  background:var(--light-orange);
+  align-self:flex-end;
+}
+
+.message.received {
+  background:#f1f2f4;
+  align-self:flex-start;
+}
+
+.chat-compose {
+  display:flex;
+  gap:8px;
+  padding:10px;
+  border-top:1px solid var(--border);
+}
+
+.chat-compose input {
+  flex:1;
+  min-width:0;
+  border:1px solid var(--border);
+  padding:11px;
+  border-radius:9px;
+}
+
+.chat-compose button {
+  background:var(--orange);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:0 15px;
+}
+
+.safety-card {
+  background:white;
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:13px;
+  margin-bottom:11px;
+}
+
+.safety-card h3 {
+  font-size:14px;
+  margin-bottom:6px;
+}
+
+.safety-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+@media(min-width:650px) {
+  .product-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .product-image {
+    height:190px;
+  }
+}
+
+@media(min-width:900px) {
+  .product-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="logo">Local<span>Mart.</span></div>
+    <button class="location-button" onclick="openLocation()">
+      <span id="headerLocation">Choose location</span> ▼
+    </button>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- HOME PAGE -->
+<section id="homePage" class="page active">
+
+  <div class="hero">
+    <h1>Buy Local. Sell Local.</h1>
+    <p>Discover products around you. Connect directly with sellers and arrange a meetup that works for both of you.</p>
+    <button class="primary-btn" onclick="showPage('sell')">Start selling</button>
+  </div>
+
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search products..." oninput="renderProducts()">
+    <button class="primary-btn" onclick="renderProducts()">Search</button>
+  </div>
+
+  <div class="filter-row">
+    <select id="countryFilter" onchange="updateCityOptions();renderProducts()">
+      <option value="All">All countries</option>
+      <option value="Botswana">Botswana</option>
+      <option value="South Africa">South Africa</option>
+      <option value="Zimbabwe">Zimbabwe</option>
+      <option value="Zambia">Zambia</option>
+      <option value="Nigeria">Nigeria</option>
+      <option value="Ghana">Ghana</option>
+      <option value="Kenya">Kenya</option>
+      <option value="Uganda">Uganda</option>
+      <option value="United States">United States</option>
+      <option value="United Kingdom">United Kingdom</option>
+      <option value="India">India</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <select id="cityFilter" onchange="renderProducts()">
+      <option value="All">All cities</option>
+    </select>
+
+    <select id="worldFilter" onchange="renderProducts()">
+      <option value="local">Selected location</option>
+      <option value="world">Worldwide</option>
+    </select>
+  </div>
+
+  <div class="section-heading">
+    <h2>Explore categories</h2>
+  </div>
+
+  <div class="categories" id="categoryList">
+    <button class="category active" onclick="setCategory('All',this)">All</button>
+    <button class="category" onclick="setCategory('Electronics',this)">Electronics</button>
+    <button class="category" onclick="setCategory('Fashion',this)">Fashion</button>
+    <button class="category" onclick="setCategory('Vehicles',this)">Vehicles</button>
+    <button class="category" onclick="setCategory('Home',this)">Home</button>
+    <button class="category" onclick="setCategory('Phones',this)">Phones</button>
+    <button class="category" onclick="setCategory('Gaming',this)">Gaming</button>
+    <button class="category" onclick="setCategory('Other',this)">Other</button>
+  </div>
+
+  <div class="section-heading">
+    <h2>Products for sale</h2>
+    <small id="productCount">0 listings</small>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+
+</section>
+
+<!-- SELL PAGE -->
+<section id="sellPage" class="page">
+
+  <div class="form-card">
+    <h2>Sell an item</h2>
+    <p>Create a listing and let buyers contact you directly.</p>
+
+    <form id="sellForm">
+
+      <div class="form-group">
+        <label>Product name</label>
+        <input class="form-control" id="productName" required maxlength="70" placeholder="e.g. Samsung Galaxy S22">
+      </div>
+
+      <div class="form-group">
+        <label>Price</label>
+        <input class="form-control" id="productPrice" type="number" min="0" step="0.01" required placeholder="Enter your price">
+      </div>
+
+      <div class="form-group">
+        <label>Currency</label>
+        <select class="form-control" id="productCurrency">
+          <option value="BWP">BWP - Botswana Pula</option>
+          <option value="ZAR">ZAR - South African Rand</option>
+          <option value="USD">USD - US Dollar</option>
+          <option value="ZWL">ZWL - Zimbabwe Dollar</option>
+          <option value="ZMW">ZMW - Zambian Kwacha</option>
+          <option value="NGN">NGN - Nigerian Naira</option>
+          <option value="GHS">GHS - Ghanaian Cedi</option>
+          <option value="KES">KES - Kenyan Shilling</option>
+          <option value="GBP">GBP - British Pound</option>
+          <option value="INR">INR - Indian Rupee</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select class="form-control" id="productCategory" required>
+          <option value="">Choose category</option>
+          <option>Electronics</option>
+          <option>Fashion</option>
+          <option>Vehicles</option>
+          <option>Home</option>
+          <option>Phones</option>
+          <option>Gaming</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Country</label>
+        <select class="form-control" id="productCountry" required>
+          <option value="">Choose country</option>
+          <option>Botswana</option>
+          <option>South Africa</option>
+          <option>Zimbabwe</option>
+          <option>Zambia</option>
+          <option>Nigeria</option>
+          <option>Ghana</option>
+          <option>Kenya</option>
+          <option>Uganda</option>
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>India</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>City or region</label>
+        <input class="form-control" id="productCity" required placeholder="e.g. Gaborone">
+      </div>
+
+      <div class="form-group">
+        <label>Product description</label>
+        <textarea class="form-control" id="productDescription" required maxlength="1000" placeholder="Describe your item, its condition and other details..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Product image</label>
+        <input class="form-control" id="productImage" type="file" accept="image/*" required>
+        <img id="imagePreview" class="image-preview" alt="Product preview">
+      </div>
+
+      <div class="notice">
+        Buyers will contact you directly. You arrange the price and a safe meeting place together.
+      </div>
+
+      <button class="primary-btn full-btn" type="submit">Publish listing</button>
+
+    </form>
+  </div>
+</section>
+
+<!-- INBOX PAGE -->
+<section id="inboxPage" class="page">
+
+  <div class="section-heading">
+    <h2>Your messages</h2>
+  </div>
+
+  <div id="chatList" class="chat-list"></div>
+
+  <div id="chatWindow" class="chat-window">
+    <div class="chat-header">
+      <button class="secondary-btn" onclick="closeChat()">← Back</button>
+      <span id="chatTitle">Conversation</span>
+    </div>
+
+    <div id="messages" class="messages"></div>
+
+    <div class="chat-compose">
+      <input id="messageInput" placeholder="Write a message..." maxlength="1000">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ACCOUNT PAGE -->
+<section id="accountPage" class="page">
+
+  <div class="account-header">
+    <div class="avatar" id="accountAvatar">U</div>
+    <h2 id="accountName">LocalMart User</h2>
+    <p id="accountLocation">Set your location</p>
+  </div>
+
+  <div class="form-card">
+    <h2>Your profile</h2>
+    <div class="form-group">
+      <label>Your name</label>
+      <input id="usernameInput" class="form-control" placeholder="Enter your name">
+    </div>
+
+    <div class="form-group">
+      <label>Country</label>
+      <select id="accountCountry" class="form-control">
+        <option>Botswana</option>
+        <option>South Africa</option>
+        <option>Zimbabwe</option>
+        <option>Zambia</option>
+        <option>Nigeria</option>
+        <option>Ghana</option>
+        <option>Kenya</option>
+        <option>Uganda</option>
+        <option>United States</option>
+        <option>United Kingdom</option>
+        <option>India</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>City or region</label>
+      <input id="accountCity" class="form-control" placeholder="Enter your city">
+    </div>
+
+    <button class="primary-btn full-btn" onclick="saveProfile()">Save profile</button>
+  </div>
+
+  <div class="section-heading">
+    <h2>Your listings</h2>
+  </div>
+
+  <div id="myListings" class="product-grid"></div>
+
+  <div class="section-heading">
+    <h2>Safety and support</h2>
+  </div>
+
+  <div class="account-option" onclick="showPage('safety')">
+    <span>Safety guidelines</span><span>›</span>
+  </div>
+
+  <div class="account-option" onclick="showPage('safety')">
+    <span>Report and block guidance</span><span>›</span>
+  </div>
+
+</section>
+
+<!-- SAFETY PAGE -->
+<section id="safetyPage" class="page">
+
+  <div class="section-heading">
+    <h2>Stay safe on LocalMart</h2>
+  </div>
+
+  <div class="safety-card">
+    <h3>Meet in public places</h3>
+    <p>Choose a busy public location for exchanges. Avoid isolated places.</p>
+  </div>
+
+  <div class="safety-card">
+    <h3>Inspect items first</h3>
+    <p>Check the item carefully before agreeing to buy it.</p>
+  </div>
+
+  <div class="safety-card">
+    <h3>Protect your information</h3>
+    <p>Do not share passwords, banking PINs or sensitive personal information.</p>
+  </div>
+
+  <div class="safety-card">
+    <h3>Report suspicious listings</h3>
+    <p>Use the report option on a listing if you notice suspicious or misleading activity.</p>
+  </div>
+
+  <div class="notice">
+    LocalMart connects buyers and sellers. It does not process payments, provide checkout, arrange shipping or deliver products.
+  </div>
+
+  <button class="secondary-btn" onclick="showPage('account')">Back to account</button>
+
+</section>
+
+</main>
+
+<!-- PRODUCT DETAILS MODAL -->
+<div class="modal" id="productModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="productDetails"></div>
+  </div>
+</div>
+
+<!-- LOCATION MODAL -->
+<div class="modal" id="locationModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeLocation()">×</button>
+    <h2>Choose your location</h2>
+    <p class="detail-text">Choose a country and city to explore nearby listings.</p>
+
+    <div class="form-group">
+      <label>Country</label>
+      <select class="form-control" id="locationCountry">
+        <option>Botswana</option>
+        <option>South Africa</option>
+        <option>Zimbabwe</option>
+        <option>Zambia</option>
+        <option>Nigeria</option>
+        <option>Ghana</option>
+        <option>Kenya</option>
+        <option>Uganda</option>
+        <option>United States</option>
+        <option>United Kingdom</option>
+        <option>India</option>
+        <option>Other</option>
+      </select>
+    </div>    <div class="form-group">
+      <label>City or region</label>
+      <input class="form-control" id="locationCity" placeholder="Enter your city">
+    </div>
+
+    <button class="primary-btn full-btn" onclick="saveLocation()">Save location</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="showPage('home')" id="navHome">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </button>
+
+  <button class="nav-item" onclick="showPage('sell')" id="navSell">
+    <span class="nav-icon">＋</span>
+    <span>Sell</span>
+  </button>
+
+  <button class="nav-item" onclick="showPage('inbox')" id="navInbox">
+    <span class="nav-icon">▤</span>
+    <span>Messages</span>
+  </button>
+
+  <button class="nav-item" onclick="showPage('account')" id="navAccount">
+    <span class="nav-icon">♙</span>
+    <span>Account</span>
+  </button>
+</nav>
+
+<script>
+// LOCALMART APP
+
+const defaultProducts = [
+  {
+    id:"demo1",
+    name:"Samsung Galaxy Smartphone",
+    price:"1800",
+    currency:"BWP",
+    category:"Phones",
+    country:"Botswana",
+    city:"Gaborone",
+    description:"A smartphone in good condition. Contact me for more information.",
+    image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700",
+    seller:"Demo Seller",
+    demo:true
+  },
+  {
+    id:"demo2",
+    name:"Wireless Headphones",
+    price:"450",
+    currency:"BWP",
+    category:"Electronics",
+    country:"Botswana",
+    city:"Francistown",
+    description:"Wireless headphones available for sale.",
+    image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700",
+    seller:"Demo Seller",
+    demo:true
+  },
+  {
+    id:"demo3",
+    name:"Modern Fashion Shoes",
+    price:"650",
+    currency:"ZAR",
+    category:"Fashion",
+    country:"South Africa",
+    city:"Johannesburg",
+    description:"Stylish shoes available. Contact seller for details.",
+    image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
+    seller:"Demo Seller",
+    demo:true
+  },
+  {
+    id:"demo4",
+    name:"Gaming Controller",
+    price:"350",
+    currency:"BWP",
+    category:"Gaming",
+    country:"Botswana",
+    city:"Gaborone",
+    description:"Gaming controller available for sale.",
+    image:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=700",
+    seller:"Demo Seller",
+    demo:true
+  }
+];
+
+function loadData(key,fallback) {
+  try {
+    const value=localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch(e) {
+    return fallback;
+  }
+}
+
+let products=loadData("localmartProducts",defaultProducts);
+let chats=loadData("localmartChats",[]);
+let profile=loadData("localmartProfile",{
+  name:"LocalMart User",
+  country:"Botswana",
+  city:"Gaborone"
+});
+
+let activeCategory="All";
+let activeChatId=null;
+let selectedImage="";
+let selectedProductId=null;
+
+function saveProducts() {
+  localStorage.setItem("localmartProducts",JSON.stringify(products));
+}
+
+function saveChats() {
+  localStorage.setItem("localmartChats",JSON.stringify(chats));
+}
+
+function saveProfileData() {
+  localStorage.setItem("localmartProfile",JSON.stringify(profile));
+}
+
+// PAGE NAVIGATION
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+  const target=document.getElementById(page+"Page");
+  if(target) target.classList.add("active");
+
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+
+  const navMap={
+    home:"navHome",
+    sell:"navSell",
+    inbox:"navInbox",
+    account:"navAccount"
+  };
+
+  if(navMap[page]) {
+    document.getElementById(navMap[page]).classList.add("active");
+  }
+
+  if(page==="home") renderProducts();
+  if(page==="account") renderAccount();
+  if(page==="inbox") renderChats();
+
+  window.scrollTo(0,0);
+}
+
+// PRODUCT LISTINGS
+
+function renderProducts() {
+  const grid=document.getElementById("productGrid");
+  const search=document.getElementById("searchInput").value.toLowerCase();
+  const country=document.getElementById("countryFilter").value;
+  const city=document.getElementById("cityFilter").value;
+  const world=document.getElementById("worldFilter").value;
+
+  let filtered=products.filter(p=>{
+    const matchesSearch=
+      p.name.toLowerCase().includes(search) ||
+      p.description.toLowerCase().includes(search) ||
+      p.category.toLowerCase().includes(search);
+
+    const matchesCategory=
+      activeCategory==="All" || p.category===activeCategory;
+
+    const matchesCountry=
+      world==="world" || country==="All" || p.country===country;
+
+    const matchesCity=
+      world==="world" || city==="All" || p.city.toLowerCase()===city.toLowerCase();
+
+    return matchesSearch && matchesCategory && matchesCountry && matchesCity;
+  });
+
+  document.getElementById("productCount").textContent=
+    filtered.length+" listings";
+
+  if(!filtered.length) {
+    grid.innerHTML=`
+      <div class="empty-state">
+        <h3>No listings found</h3>
+        <p>Try another search or explore worldwide listings.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML=filtered.map(p=>`
+    <article class="product-card">
+      <img class="product-image"
+        src="${safeImage(p.image)}"
+        alt="${escapeHTML(p.name)}"
+        onerror="this.src='https://placehold.co/500x350?text=LocalMart'">
+
+      <div class="product-info">
+        <div class="product-title">${escapeHTML(p.name)}</div>
+        <div class="product-price">${escapeHTML(p.currency)} ${formatPrice(p.price)}</div>
+        <div class="product-location">
+          ${escapeHTML(p.city)}, ${escapeHTML(p.country)}
+        </div>
+        <div class="product-actions">
+          <button class="view-btn" onclick="viewProduct('${p.id}')">View</button>
+          <button class="chat-btn" onclick="contactSeller('${p.id}')">Chat</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function setCategory(category,button) {
+  activeCategory=category;
+
+  document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));
+  button.classList.add("active");
+
+  renderProducts();
+}
+
+function formatPrice(price) {
+  return Number(price).toLocaleString(undefined,{
+    maximumFractionDigits:2
+  });
+}
+
+function escapeHTML(value) {
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function safeImage(value) {
+  const image=String(value||"");
+  if(image.startsWith("data:image/") || image.startsWith("https://")) {
+    return image;
+  }
+  return "https://placehold.co/500x350?text=LocalMart";
+}
+
+// PRODUCT DETAILS
+
+function viewProduct(id) {
+  const p=products.find(item=>item.id===id);
+  if(!p) return;
+
+  selectedProductId=id;
+
+  document.getElementById("productDetails").innerHTML=`
+    <h2>${escapeHTML(p.name)}</h2>
+    <img class="detail-image" src="${safeImage(p.image)}" alt="Product image">
+    <div class="detail-price">${escapeHTML(p.currency)} ${formatPrice(p.price)}</div>
+    <p class="detail-text">${escapeHTML(p.description)}</p>
+    <p class="detail-text"><strong>Category:</strong> ${escapeHTML(p.category)}</p>
+    <p class="detail-text"><strong>Location:</strong> ${escapeHTML(p.city)}, ${escapeHTML(p.country)}</p>
+    <p class="detail-text"><strong>Seller:</strong> ${escapeHTML(p.seller)}</p>
+    <button class="primary-btn full-btn" onclick="contactSeller('${p.id}')">Contact seller</button>
+    <button class="secondary-btn full-btn" style="margin-top:9px" onclick="reportProduct('${p.id}')">Report listing</button>
+  `;
+
+  document.getElementById("productModal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("productModal").classList.remove("show");
+}
+
+// LOCATION FILTERS
+
+function updateCityOptions() {
+  const country=document.getElementById("countryFilter").value;
+  const select=document.getElementById("cityFilter");
+
+  const cities=[...new Set(
+    products
+      .filter(p=>country==="All" || p.country===country)
+      .map(p=>p.city)
+  )];
+
+  select.innerHTML='<option value="All">All cities</option>';
+
+  cities.forEach(city=>{
+    const option=document.createElement("option");
+    option.value=city;
+    option.textContent=city;
+    select.appendChild(option);
+  });
+}
+
+function openLocation() {
+  document.getElementById("locationCountry").value=profile.country;
+  document.getElementById("locationCity").value=profile.city;
+  document.getElementById("locationModal").classList.add("show");
+}
+
+function closeLocation() {
+  document.getElementById("locationModal").classList.remove("show");
+}
+
+function saveLocation() {
+  const country=document.getElementById("locationCountry").value;
+  const city=document.getElementById("locationCity").value.trim();
+
+  if(!city) {
+    alert("Please enter your city or region.");
+    return;
+  }
+
+  profile.country=country;
+  profile.city=city;
+  saveProfileData();
+
+  document.getElementById("countryFilter").value=country;
+  updateCityOptions();
+
+  document.getElementById("cityFilter").value=
+    [...document.getElementById("cityFilter").options]
+      .some(o=>o.value===city) ? city : "All";
+
+  document.getElementById("worldFilter").value="local";
+
+  updateHeaderLocation();
+  closeLocation();
+  renderProducts();
+}
+
+// IMAGE UPLOAD
+
+document.getElementById("productImage").addEventListener("change",function(event) {
+  const file=event.target.files[0];
+
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")) {
+    alert("Please choose an image.");
+    this.value="";
+    return;
+  }
+
+  if(file.size>8*1024*1024) {
+    alert("Please choose an image smaller than 8MB.");
+    this.value="";
+    return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=function(e) {
+    const image=new Image();
+
+    image.onload=function() {
+      const canvas=document.createElement("canvas");
+      const max=900;
+
+      let width=image.width;
+      let height=image.height;
+
+      if(width>height && width>max) {
+        height*=max/width;
+        width=max;
+      } else if(height>max) {
+        width*=max/height;
+        height=max;
+      }
+
+      canvas.width=width;
+      canvas.height=height;
+
+      const ctx=canvas.getContext("2d");
+      ctx.drawImage(image,0,0,width,height);
+
+      selectedImage=canvas.toDataURL("image/jpeg",0.75);
+
+      const preview=document.getElementById("imagePreview");
+      preview.src=selectedImage;
+      preview.style.display="block";
+    };
+
+    image.src=e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// PUBLISH PRODUCT
+
+document.getElementById("sellForm").addEventListener("submit",function(event) {
+  event.preventDefault();
+
+  if(!selectedImage) {
+    alert("Please upload a product image.");
+    return;
+  }
+
+  const product={
+    id:"item_"+Date.now(),
+    name:document.getElementById("productName").value.trim(),
+    price:document.getElementById("productPrice").value,
+    currency:document.getElementById("productCurrency").value,
+    category:document.getElementById("productCategory").value,
+    country:document.getElementById("productCountry").value,
+    city:document.getElementById("productCity").value.trim(),
+    description:document.getElementById("productDescription").value.trim(),
+    image:selectedImage,
+    seller:profile.name,
+    sellerId:"local_user"
+  };
+
+  products.unshift(product);
+
+  try {
+    saveProducts();
+  } catch(error) {
+    products.shift();
+    alert("Storage is full. Please use a smaller image.");
+    return;
+  }
+
+  this.reset();
+  selectedImage="";
+
+  document.getElementById("imagePreview").style.display="none";
+
+  alert("Your listing has been published!");
+
+  showPage("home");
+
+  LocalMartAds.afterListingPublished();
+});
+
+// SELLER CONTACT AND CHAT
+
+function contactSeller(productId) {
+  const product=products.find(p=>p.id===productId);
+  if(!product) return;
+
+  if(product.demo || product.sellerId==="local_user") {
+    alert("This is a demonstration listing. Real seller messaging will be available after Firebase integration.");
+    return;
+  }
+
+  let chat=chats.find(c=>
+    c.productId===productId &&
+    c.seller===product.seller
+  );
+
+  if(!chat) {
+    chat={
+      id:"chat_"+Date.now(),
+      productId:productId,
+      productName:product.name,
+      seller:product.seller,
+      messages:[]
+    };
+
+    chats.unshift(chat);
+    saveChats();
+  }
+
+  closeModal();
+  showPage("inbox");
+  openChat(chat.id);
+}
+
+function renderChats() {
+  const list=document.getElementById("chatList");
+
+  if(!chats.length) {
+    list.innerHTML=`
+      <div class="empty-state">
+        <h3>No conversations yet</h3>
+        <p>Contact a seller to start a conversation.</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML=chats.map(chat=>{
+    const last=chat.messages[chat.messages.length-1];
+
+    return `
+      <button class="chat-preview" onclick="openChat('${chat.id}')">
+        <strong>${escapeHTML(chat.seller)}</strong>
+        <div>${escapeHTML(chat.productName)}</div>
+        <small>${last?escapeHTML(last.text):"Start a conversation"}</small>
+      </button>
+    `;
+  }).join("");
+}
+
+function openChat(id) {
+  activeChatId=id;
+
+  const chat=chats.find(c=>c.id===id);
+  if(!chat) return;
+
+  document.getElementById("chatList").style.display="none";
+  document.getElementById("chatWindow").style.display="block";
+  document.getElementById("chatTitle").textContent=chat.seller;
+
+  renderMessages();
+}
+
+function closeChat() {
+  activeChatId=null;
+  document.getElementById("chatWindow").style.display="none";
+  document.getElementById("chatList").style.display="flex";
+  renderChats();
+}
+
+function renderMessages() {
+  const chat=chats.find(c=>c.id===activeChatId);
+  if(!chat) return;
+
+  const box=document.getElementById("messages");
+
+  box.innerHTML=chat.messages.map(message=>`
+    <div class="message ${message.sender==="me"?"sent":"received"}">
+      ${escapeHTML(message.text)}
+    </div>
+  `).join("");
+
+  box.scrollTop=box.scrollHeight;
+}
+
+function sendMessage() {
+  const input=document.getElementById("messageInput");
+  const text=input.value.trim();
+
+  if(!text || !activeChatId) return;
+
+  const chat=chats.find(c=>c.id===activeChatId);
+  if(!chat) return;
+
+  chat.messages.push({
+    sender:"me",
+    text:text,
+    time:Date.now()
+  });
+
+  input.value="";
+  saveChats();
+  renderMessages();
+}
+
+document.getElementById("messageInput").addEventListener("keydown",function(event) {
+  if(event.key==="Enter") sendMessage();
+});
+
+// REPORT LISTING
+
+function reportProduct(id) {
+  const reason=prompt(
+    "Why are you reporting this listing?\n\nExamples: Fake item, misleading information, suspicious seller."
+  );
+
+  if(!reason || !reason.trim()) return;
+
+  const reports=loadData("localmartReports",[]);
+
+  reports.push({
+    productId:id,
+    reason:reason.trim(),
+    date:Date.now()
+  });
+
+  localStorage.setItem("localmartReports",JSON.stringify(reports));
+
+  alert("Thank you. Your report has been saved on this device.");
+}
+
+// ACCOUNT
+
+function saveProfile() {
+  const name=document.getElementById("usernameInput").value.trim();
+  const country=document.getElementById("accountCountry").value;
+  const city=document.getElementById("accountCity").value.trim();
+
+  if(!name || !city) {
+    alert("Please enter your name and city.");
+    return;
+  }
+
+  profile={
+    name:name,
+    country:country,
+    city:city
+  };
+
+  saveProfileData();
+  renderAccount();
+  updateHeaderLocation();
+
+  alert("Profile saved successfully.");
+}
+
+function renderAccount() {
+  document.getElementById("accountName").textContent=profile.name;
+  document.getElementById("accountLocation").textContent=
+    profile.city+", "+profile.country;
+
+  document.getElementById("accountAvatar").textContent=
+    profile.name.charAt(0).toUpperCase();
+
+  document.getElementById("usernameInput").value=profile.name;
+  document.getElementById("accountCountry").value=profile.country;
+  document.getElementById("accountCity").value=profile.city;
+
+  const mine=products.filter(p=>p.sellerId==="local_user");
+  const grid=document.getElementById("myListings");
+
+  if(!mine.length) {
+    grid.innerHTML=`
+      <div class="empty-state">
+        You haven't published any listings yet.
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML=mine.map(p=>`
+    <article class="product-card">
+      <img class="product-image" src="${safeImage(p.image)}" alt="">
+      <div class="product-info">
+        <div class="product-title">${escapeHTML(p.name)}</div>
+        <div class="product-price">${escapeHTML(p.currency)} ${formatPrice(p.price)}</div>
+        <button class="secondary-btn full-btn" onclick="deleteProduct('${p.id}')">Delete listing</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function deleteProduct(id) {
+  if(!confirm("Are you sure you want to delete this listing?")) return;
+
+  products=products.filter(p=>p.id!==id);
+  saveProducts();
+  renderAccount();
+  renderProducts();
+}
+
+// LOCALMART AD INTEGRATION PLACEHOLDERS
+
+const LocalMartAds={
+  lastInterstitial:0,
+
+  appOpened:function() {
+    if(window.LocalMartNativeAds &&
+       typeof window.LocalMartNativeAds.showAppOpen==="function") {
+      window.LocalMartNativeAds.showAppOpen();
+    }
+  },
+
+  afterListingPublished:function() {
+    const now=Date.now();
+
+    if(now-this.lastInterstitial<180000) return;
+
+    this.lastInterstitial=now;
+
+    if(window.LocalMartNativeAds &&
+       typeof window.LocalMartNativeAds.showInterstitial==="function") {
+      window.LocalMartNativeAds.showInterstitial();
+    }
+  }
+};
+
+// INITIALIZE APP
+
+function initializeApp() {
+  updateHeaderLocation();
+  updateCityOptions();
+
+  document.getElementById("countryFilter").value=profile.country;
+
+  updateCityOptions();
+
+  document.getElementById("cityFilter").value=
+    [...document.getElementById("cityFilter").options]
+      .some(o=>o.value===profile.city) ? profile.city : "All";
+
+  renderProducts();
+  renderAccount();
+
+  LocalMartAds.appOpened();
+}
+
+initializeApp();
+
+</script>
+</body>
+</html>
